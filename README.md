@@ -1,36 +1,58 @@
 # H3 Launch Vehicle
 
-H3 is a personal parts pack for a modded Kerbal Space Program 1.12.5 installation. It recreates the Japanese JAXA and Mitsubishi Heavy Industries launcher at roughly 60% scale for Kerbin. The parts use LiquidFuel, Oxidizer and SolidFuel.
+**A modular recreation of Japan’s H3 launch vehicle for Kerbal Space Program 1.12.5.**
 
-This is a development build. See [the flight test report](Documentation/Flight%20Tests.md) for the measured results and open items.
+Build an H3 around your payload, prepare it on Tanegashima’s ML5 launch platform, and fly it with standard KSP staging. The pack recreates the JAXA and Mitsubishi Heavy Industries vehicle at roughly 60% scale for Kerbin, with a 3.125 m core, original models and textures, and Waterfall effects for both liquid engines and the upper-stage attitude jets.
+
+[Installation](#installation) · [Vehicle lineup](#the-vehicle) · [ML5 launch operations](#launch-from-ml5)
+
+![H3-30S on the ML5 launch platform flanked by red-and-white lightning towers](Documentation/Screenshots/H3%20Yoshinobu%20ML5%20-%20model%20preview.png)
+
+*ML5 assembly rendered from the included models.*
+
+## The vehicle
+
+- **Six launcher configurations.** Fly two or three LE-9 engines with zero, two, or four SRB-3 boosters. Choose a short, long, or wide fairing with mission-inspired liveries and separating shells.
+- **Detailed, restartable upper stage.** The LE-5B-3 mounts below an exposed LOX dome, thrust frame, and feedlines. Eight gas jets provide pitch, yaw, and roll control during coast, with a small backup reaction wheel in the avionics ring.
+- **28 premade craft.** Every launcher has a stock-clamp and an ML5 edition. Payload-free builds leave a 1.25 m interface for your own mission. Seven demonstration payloads include onboard power, SAS, and direct CommNet antennas.
+
+| Configuration | LE-9 | SRB-3 | Fairing | Included demonstration payloads |
+|---|---:|---:|---|---|
+| H3-30S | 3 | 0 | Short | Kiku Pathfinder, 3.5 t |
+| H3-22S | 2 | 2 | Short | Kirameki Relay, 7 t |
+| H3-22L | 2 | 2 | Long | Ibuki Observatory, 7 t |
+| H3-24S | 2 | 4 | Short | Daichi Observatory, 11 t |
+| H3-24L | 2 | 4 | Long | Daichi Observatory, 11 t · Duna Surveyor, 4.5 t |
+| H3-24W | 2 | 4 | Wide | Wide Cargo Demonstrator, 11 t · Wide Duna Surveyor, 4.5 t |
+
+## Launch from ML5
+
+The Yoshinobu pad set includes the **ML5 Movable Launcher**, a stationary service mast, two animated orange umbilicals, a pair of lightning towers, a service yard, and flame-trench walls. Every `- ML5` craft comes with the full set attached. Four reusable subassemblies let you bring the full complex, a smaller launch setup, or a standalone lightning tower to your own builds.
+
+1. Open the **ML5 Movable Launcher** part action window. Use **Start Fueling** to fill both liquid stages and **Enable Ground Power** to charge the vehicle independently.
+2. Select **Disconnect and Retract Umbilicals** and wait for **Stowed**. Fuel and power cut off as soon as the hoses disconnect.
+3. Stage the LE-9s while the hold-downs are engaged. Stage again to release the launcher and, on equipped variants, ignite the SRB-3s. The ground hardware stays with the platform.
+
+On a custom build, attach ML5 to the center ground node on the thrust skirt. Use the **Two boosters** layout for the 22-series and **Zero or four boosters** for the 30- and 24-series. After core separation, press **R** to enable the upper-stage attitude jets. [Upper-stage and ML5 guide](Documentation/Upper%20Stage%20and%20ML5.md)
 
 ## Installation
 
-1. Use a separate sandbox save for development flights in the main modded installation.
-2. Install [Simple Adjustable Fairings 1.12.0](https://github.com/blowfishpro/SimpleAdjustableFairings/releases/tag/v1.12.0). The three H3 enclosures use this plugin for split shells and payload shielding.
-3. Extract the archive and copy `GameData/H3LaunchVehicle` into the game's `GameData`.
-4. The liquid-engine plumes use [ModuleManager 4.2.3](https://forum.kerbalspaceprogram.com/topic/50533-18x-112x-module-manager-423-march-03th-2023/) and [Waterfall 0.11.0](https://github.com/KSPModStewards/Waterfall/releases). The H3 pack supplies both plume shapes, and Waterfall provides the shader and noise texture.
-5. To use the prepared launchers, copy the craft from `Ships/VAB` into `saves/<save>/Ships/VAB`. Search for H3 in the VAB. Start a newly copied craft if you were flying an earlier development build.
+**Game version** — Kerbal Space Program 1.12.5. No DLC is required.
 
-Each prepared craft comes in a stock-clamp edition and a full ML5 edition with two lightning towers, the service yard and the flame trench. The original upper-stage parts still load on older craft. The [upper-stage and ML5 guide](Documentation/Upper%20Stage%20and%20ML5.md) covers the new components, ground operations and current verification limits.
+1. Install **Simple Adjustable Fairings** for fairing separation and shielding. Install **ModuleManager** and **Waterfall** for the custom exhaust effects. [Simple Adjustable Fairings 1.12.0](https://github.com/blowfishpro/SimpleAdjustableFairings/releases/tag/v1.12.0) · [ModuleManager 4.2.3](https://forum.kerbalspaceprogram.com/topic/50533-18x-112x-module-manager-423-march-03th-2023/) · [Waterfall 0.11.0](https://github.com/KSPModStewards/Waterfall/releases)
+2. Download or clone this repository. Copy `GameData/H3LaunchVehicle` into your KSP `GameData` folder. The fairing livery and ML5 ground-equipment plugins are included, and ML5 needs no additional launch-pad mod.
+3. Copy the craft you want from `Ships/VAB` to `saves/<save>/Ships/VAB`. Copy the optional subassemblies from `Ships/Subassemblies` to `saves/<save>/Ships/Subassemblies`. Search for **H3** in the VAB to build your own launcher.
 
-The pack uses the stock TT18-A launch clamp. No DLC is required. The included H3 livery module connects the stock variant selector to the two shells generated by Simple Adjustable Fairings.
+Existing craft can continue to use the original upper-stage parts. For the new propulsion frame and gas jets, load an updated premade craft or follow the conversion instructions. [Craft migration guide](Documentation/Upper%20Stage%20and%20ML5.md#migrating-a-custom-craft)
 
-## Craft
+## Documentation and development status
 
-| Launcher | LE-9 | SRB-3 | Fairing | Demonstration payload |
-|---|---:|---:|---|---|
-| H3-30S | 3 | 0 | Short | 3.5 t Kiku Pathfinder |
-| H3-22S | 2 | 2 | Short | 7.0 t Kirameki Relay |
-| H3-22L | 2 | 2 | Long | 7.0 t Ibuki Observatory |
-| H3-24S | 2 | 4 | Short | 11.0 t Daichi Observatory |
-| H3-24L | 2 | 4 | Long | 11.0 t Daichi Observatory or 4.5 t Duna Surveyor |
-| H3-24W | 2 | 4 | Wide | 11.0 t Wide Cargo Demonstrator or 4.5 t Wide Duna Surveyor |
+ML5 and the revised upper stage are in development. The craft and assets have passed file-level checks. Live fueling, tower clearance, and upper-stage attitude control still need flight verification on these builds. Earlier 30S and 22S flight results are documented by version. [Flight test report](Documentation/Flight%20Tests.md)
 
-The six unsuffixed craft have empty 1.25 m payload interfaces. The seven demonstration payloads have individual models, onboard generation and electric storage, SAS, three-axis reaction wheels and direct CommNet antennas. The Duna surveyors use 15G antennas. CommNet range still depends on the ground station or relay, line of sight and save settings. The listed masses are part masses in KSP.
+- [Flight guide](Documentation/Flight%20Guide.md)
+- [Change history](CHANGELOG.md)
+- [Building and editing the mod](Documentation/Building.md)
+- [Vehicle references and credits](Documentation/References.md)
+- [MIT license for original contributions](LICENSE)
 
-Use the [flight guide](Documentation/Flight%20Guide.md) for pad startup, ascent and staging. The [reference list](Documentation/References.md) describes the historical configurations and the visual sources.
-
-## Source assets
-
-`Source/Models/H3 Parts Library.blend` contains editable surfaces, UVs and the transform tree for each original model. It uses the PNG source textures in `Source/Textures`. The scripts generate the shipped KSP assets, craft files and sounds. See [the build notes](Documentation/Building.md).
+The repository includes the editable Blender parts library, source textures, asset generators, and plugin source.
