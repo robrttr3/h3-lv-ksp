@@ -1,8 +1,8 @@
 ship = H3-22L - Ibuki Observatory - ML5
 version = 1.12.5
-description = H3 modular launcher with Ibuki Observatory.
+description = H3 modular launcher with Ibuki Observatory. Includes the ML5 launch deck, service mast, retracting umbilicals, two lightning towers, service yard, and flame trench. Retract the umbilicals, then stage the LE-9s before releasing the platform.
 type = VAB
-size = 15.1,37.96,15.1
+size = 15.1,41.4,15.4
 steamPublishedFileId = 0
 persistentId = 2315000296
 rot = 0,0,0,1
@@ -649,8 +649,16 @@ PART
 	modMass = 0
 	modSize = 0,0,0
 	link = H3mast_4287599985
+	link = H3lightning_4287599978
+	link = H3lightning_4287599977
+	link = H3serviceYard_4287599976
+	link = H3trench_4287599975
 	attN = top,H3mount2_4287599993_0|0|0_0|1|0_0|0|0_0|1|0
 	attN = service,H3mast_4287599985_4.65|-0.35|0_0|1|0_4.65|-0.35|0_0|1|0
+	attN = light1,H3lightning_4287599978_-5.8|-0.35|-6.45_0|1|0_-5.8|-0.35|-6.45_0|1|0
+	attN = light2,H3lightning_4287599977_-5.8|-0.35|6.45_0|1|0_-5.8|-0.35|6.45_0|1|0
+	attN = yard,H3serviceYard_4287599976_-5.12|-0.35|0_0|1|0_-5.12|-0.35|0_0|1|0
+	attN = duct,H3trench_4287599975_0|-1.1|0_0|-1|0_0|-1.1|0_0|-1|0
 	EVENTS
 	{
 	
@@ -968,6 +976,162 @@ PART
 	modMass = 0
 	modSize = 0,0,0
 	attN = bottom,H3payloadsep_4287599980_0|-1.9|0_0|-1|0_0|-1.9|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3lightning_4287599978
+	partName = Part
+	persistentId = 2214000022
+	pos = -5.8,-9.42,-6.45
+	attPos = 0,0,0
+	attPos0 = -5.8,-9.42,-6.45
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,H3ml5_4287599986_0|0|0_0|-1|0_0|0|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3lightning_4287599977
+	partName = Part
+	persistentId = 2214000023
+	pos = -5.8,-9.42,6.45
+	attPos = 0,0,0
+	attPos0 = -5.8,-9.42,6.45
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,H3ml5_4287599986_0|0|0_0|-1|0_0|0|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3serviceYard_4287599976
+	partName = Part
+	persistentId = 2214000024
+	pos = -5.12,-9.42,0
+	attPos = 0,0,0
+	attPos0 = -5.12,-9.42,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,H3ml5_4287599986_0|0|0_0|-1|0_0|0|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3trench_4287599975
+	partName = Part
+	persistentId = 2214000025
+	pos = 0,-10.17,0
+	attPos = 0,0,0
+	attPos0 = 0,-10.17,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = top,H3ml5_4287599986_0|0|0_0|1|0_0|0|0_0|1|0
 	EVENTS
 	{
 	

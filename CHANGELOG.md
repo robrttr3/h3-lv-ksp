@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 ML5 craft update
+
+- Named the ground parts after their roles on the Yoshinobu pad and added VAB descriptions with attachment and operating instructions.
+- Added two lightning towers, the service yard and the flame-trench walls to every ML5 craft. The tower-free craft and minimal platform subassembly remain available.
+
 ## 0.2.0 upper stage and ML5
 
 - Extended the LE-9 wake to 14 m in the base effect mesh, reduced downstream pinching and strengthened the violet-to-warm transition for FoxLukewarm Experimental TUFX. The LE-5B-3 plume is the same as 0.1.7.

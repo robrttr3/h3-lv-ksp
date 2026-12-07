@@ -18,12 +18,15 @@ def walk(node):
 
 def main():
     parts = {}
+    localization = (MOD/"Localization"/"en-us.cfg").read_text(encoding="utf-8")
+    translated = set(re.findall(r"^\s*(#LOC_H3_\w+) = \S", localization, re.M))
     for path in (MOD/"Parts").rglob("*.cfg"):
         cfg = path.read_text(encoding="utf-8")
         key = re.search(r"^\tname = (\w+)$",cfg,re.M)[1]
         assert key not in parts, key
         parts[key] = cfg
         assert cfg.count("{") == cfg.count("}"), path
+        assert set(re.findall(r"#LOC_H3_\w+", cfg)) <= translated, path
         asset = re.search(r"^\t\tmodel = H3LaunchVehicle/Assets/([\w-]+)$",cfg,re.M)[1]
         assert (ASSETS/(asset+".mu")).is_file(), asset
         for uri in re.findall(r"^\s*(?:_MainTex|clip) = H3LaunchVehicle/(.+)$", cfg, re.M):
@@ -123,6 +126,20 @@ def main():
                     assert pad.parent.key=="mount"+str(n) and staged["le9"]==pad.stage+1
                     assert ("TwoBoosters" in pad.write()) == (b==2)
                     assert b==0 or staged["srb3"]==pad.stage
+                    scenery=[p for p in ship if p.key in {"lightning","serviceYard","trench"}]
+                    assert sorted(p.key for p in scenery)==["lightning","lightning","serviceYard","trench"]
+                    assert all(p.parent is pad and p.stage == -1 for p in scenery)
+                    assert {node for node, child, _, _ in pad.nodes if child in scenery}=={"light1","light2","yard","duct"}
+                    envelope=[(0,0,max(R+.068,1.625))]
+                    envelope.extend((p.pos[0],p.pos[2],.77) for p in ship if p.key=="srb3")
+                    for ground_part in scenery:
+                        for node in walk(assets[ground_part.key].obj):
+                            if not getattr(node,"collider",None):
+                                continue
+                            xs=[x+ground_part.pos[0] for x,_,_ in node.collider.mesh.verts]
+                            zs=[y+ground_part.pos[2] for _,y,_ in node.collider.mesh.verts]
+                            for x,z,radius in envelope:
+                                assert hypot(max(min(xs)-x,0,x-max(xs)),max(min(zs)-z,0,z-max(zs)))>radius, ground_part.key
                 for child in ship[1:]:
                     assert child in child.parent.linked
                     assert child.key=="launchClamp1" or "H3"+child.key in parts

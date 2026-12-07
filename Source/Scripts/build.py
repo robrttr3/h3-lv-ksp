@@ -329,13 +329,13 @@ def make_cfgs():
              mass,"Pods",[stack("bottom",-PAYLOAD_HEIGHTS[model]/2,-1,1)],
              guidance(3 if antenna > 10_000_000 else 2, antenna, "DIRECT"),power,wheel,
              resource("ElectricCharge",220),vesselType="Probe",cost=1550,bulkheadProfiles="size1")
+    make_ground_cfgs()
     locfile=MOD/"Localization"/"en-us.cfg"
     locfile.parent.mkdir(exist_ok=True)
     locfile.write_text(block("Localization",block("en-us",
                            [line("#LOC_H3_"+key,value) for key,value in LOC.items()]))+"\n",encoding="utf-8")
     make_plumes(MOD, block, lines, line, mod)
     make_gas_jet_fx()
-    make_ground_cfgs()
 
 
 def make_ground_cfgs():
@@ -349,31 +349,35 @@ def make_ground_cfgs():
         for name,label,on,off in (("Standard","Zero or four boosters","true","false"),
                                   ("TwoBoosters","Two boosters","false","true"))],
         baseVariant="Standard",useMultipleDragCubes="False")
-    part("Ground","ml5","ml5","H3 ML5 Mobile Launch Platform",
-         "Anchored launch platform with retracting hold-downs, separate fuel and power controls, and a shared exhaust opening.",
+    part("Ground","ml5","ml5","H3 ML5 Movable Launcher",
+         "Yoshinobu launch deck with four retracting hold-downs and an open exhaust bay. Use its part action window to load LiquidFuel and Oxidizer, supply ground power, and retract the umbilicals. Stage the platform after LE-9 ignition to release the vehicle. Select the hold-down layout for the installed boosters.",
          16.0,"Structural",pad_nodes,layouts,
          mod("H3GroundPad",trf_towerPivot_name="ml5Pivot",trf_towerStretch_name="ml5Stretch",
              trf_anchor_name="ml5Anchor",trf_animationRoot_name="ml5Animation",anim_decouple_name="",
              fuelingRate=194,powerRate=32),
          attachRules=(1,0,1,1,0),stagingIcon="CLAMP",maxTemp=3600,skinMaxTemp=3600,
          crashTolerance=170,breakingForce=1800,breakingTorque=1800,bulkheadProfiles="size3",cost=12100)
-    for key,label in (("mast","H3 ML5 Umbilical Service Tower"),("mastBare","H3 ML5 Service Tower (Unmarked)")):
-        part("Ground",key,key,label,"Stationary tower with two hose mounts and access decks.",
+    for key,label in (("mast","ML5 Umbilical Service Mast (JAXA)"),("mastBare","ML5 Umbilical Service Mast (Unmarked)")):
+        part("Ground",key,key,label,
+             "Stationary service mast with access decks, ladders, and upper and lower umbilical sockets. Attach it to the Movable Launcher's Service node. The mast remains on the deck as the hoses retract and the vehicle lifts off.",
              4.0,"Structural",[stack("bottom",0,-1,3),stack("upper",HIGH_HOSE,1,1,HOSE_X),
              stack("lower",LOW_HOSE,1,1,HOSE_X)],crashTolerance=125,maxTemp=3300,skinMaxTemp=3300,cost=8400)
-    for key,label,sag,radius in (("hoseUpper","Upper",1.28,.074),("hoseLower","Lower",1.02,.091)):
-        part("Ground",key,key,f"H3 {label} Retracting Umbilical",
-             "Flexible service hose with an animated coupling. Connects through the launch platform only.",
+    for key,label,description,sag,radius in (
+            ("hoseUpper","ML5 Upper Umbilical (Fairing)",
+             "Orange service hose for the mast's upper socket, aligned with the fairing. The connector withdraws toward the mast when the Movable Launcher disconnects services.",1.28,.074),
+            ("hoseLower","ML5 Lower Umbilical (Upper Stage)",
+             "Orange service hose for the mast's lower socket, aligned with the upper stage. The connector withdraws toward the mast when the Movable Launcher disconnects fuel and electrical service.",1.02,.091)):
+        part("Ground",key,key,label,description,
              .09,"Utility",[stack("bottom",0,-1,1)],mod("H3GroundHose",reach=2.06,sag=sag,radius=radius),
              maxTemp=3250,skinMaxTemp=3250,cost=500)
     part("Ground","lightning","lightning","Yoshinobu Lightning Protection Tower",
-         "Optional red-and-white lattice mast. Attach to a corner socket on the anchored platform.",
+         "Red-and-white lattice tower with an air terminal and concrete footing. Mount one at either Lightning socket on the Movable Launcher. The tower stays with the platform after vehicle release.",
          .64,"Structural",[stack("bottom",0,-1,2)],maxTemp=2700,cost=820)
-    part("Ground","serviceYard","serviceYard","Yoshinobu Ground Service Equipment",
-         "Optional storage vessels, manifold and pump house. Fits the outboard service socket.",
+    part("Ground","serviceYard","serviceYard","Yoshinobu Service Yard",
+         "Compact pump house with storage vessels, manifold pipes, and access railings. Fits the Movable Launcher's outboard Yard node. The platform controls the connected vehicle's fuel and power supply.",
          .90,"Structural",[stack("bottom",0,-1,2)],maxTemp=2700,cost=780)
-    part("Ground","trench","trench","Yoshinobu Open Flame Duct",
-         "Optional concrete side walls with an open centre and ends. Attach beneath ML5.",
+    part("Ground","trench","trench","Yoshinobu Flame Trench Walls",
+         "Concrete sidewalls for the ML5 exhaust bay. Attach them to the Duct node under the deck. The open centre and ends leave clearance for the LE-9 and SRB-3 exhaust paths.",
          4.5,"Structural",[stack("top",0,1,3)],maxTemp=3600,skinMaxTemp=3600,
          crashTolerance=165,cost=1250)
 
@@ -512,7 +516,7 @@ def craft(count, boost, code, payload="", variant="standard", infrastructure=Fal
         pad=new("ml5",mount.pos[1]-SKIRT_H/2,stage=5 if boost else 4)
         attach_stack(pad,mount,"top","ground",0,-SKIRT_H/2)
         pad.modules.append(mod("ModulePartVariants",selectedVariant="TwoBoosters" if boost==2 else "Standard"))
-        add_ground(new,attach_stack,pad, "full" if infrastructure == "full" else "standard")
+        add_ground(new,attach_stack,pad)
     else:
         clamps=[]
         clamp_lug=(0,1.354437,.8069194)
@@ -545,27 +549,33 @@ def craft(count, boost, code, payload="", variant="standard", infrastructure=Fal
     description=("H3 modular launcher with "+(PAYLOADS[payload][1]+"." if payload else
                  "an empty 1.25 m payload interface."))
     width=6.9 if boost==2 else 5.05 if boost==4 else 3.19
+    size=(width,34.36 if code=="S" else 37.96,width)
     if infrastructure:
-        width=15.1
+        add_ground_scenery(new,attach_stack,pad)
+        size=(15.1,41.4,15.4)
+        description += " Includes the ML5 launch deck, service mast, retracting umbilicals, two lightning towers, service yard, and flame trench. Retract the umbilicals, then stage the LE-9s before releasing the platform."
     header=lines(ship=name,version="1.12.5",description=description,type="VAB",
-                 size=(width,34.36 if code=="S" else 37.96,width),steamPublishedFileId=0,
+                 size=size,steamPublishedFileId=0,
                  persistentId=2315000000+100*count+10*boost+ord(code),rot=(0,0,0,1),
                  missionFlag=FLAG,vesselType="Probe")
     return name,"\n".join(header+[p.write() for p in parts])+"\n",parts
 
 
-def add_ground(new,attach_stack,pad,mode):
+def add_ground(new,attach_stack,pad):
     tower_y=pad.pos[1]+PAD_DECK
     tower=new("mast",tower_y,PAD_TOWER_X)
     attach_stack(tower,pad,"bottom","service",0,PAD_DECK,PAD_TOWER_X)
     for key,height,port in (("hoseUpper",HIGH_HOSE,"upper"),("hoseLower",LOW_HOSE,"lower")):
         hose=new(key,tower_y+height,PAD_TOWER_X+HOSE_X)
         attach_stack(hose,tower,"bottom",port,0,height,HOSE_X)
-    if mode=="full":
-        for i,(x,z) in enumerate(LIGHTNING_SOCKETS,1):
-            attach_stack(new("lightning",tower_y,x,z),pad,"bottom","light"+str(i),0,PAD_DECK,x,z)
-        attach_stack(new("serviceYard",tower_y,-5.12),pad,"bottom","yard",0,PAD_DECK,-5.12)
-        attach_stack(new("trench",pad.pos[1]-1.10),pad,"top","duct",0,-1.10)
+
+
+def add_ground_scenery(new,attach_stack,pad):
+    deck_y=pad.pos[1]+PAD_DECK
+    for i,(x,z) in enumerate(LIGHTNING_SOCKETS,1):
+        attach_stack(new("lightning",deck_y,x,z),pad,"bottom","light"+str(i),0,PAD_DECK,x,z)
+    attach_stack(new("serviceYard",deck_y,-5.12),pad,"bottom","yard",0,PAD_DECK,-5.12)
+    attach_stack(new("trench",pad.pos[1]-1.10),pad,"top","duct",0,-1.10)
 
 
 def make_subassemblies():
@@ -582,7 +592,9 @@ def make_subassemblies():
             child.attach(parent,child_node,parent_node,(0,cl,0),(x,pl,z))
         pad=new("lightning" if mode=="light" else "ml5",0)
         if mode in ("standard","full"):
-            add_ground(new,attach_stack,pad,mode)
+            add_ground(new,attach_stack,pad)
+        if mode=="full":
+            add_ground_scenery(new,attach_stack,pad)
         header=lines(ship=name,version="1.12.5",description="H3 modular ground equipment",type="VAB",
                      size=(15.1,38,15.1),steamPublishedFileId=0,persistentId=2315000900+len(parts),
                      rot=(0,0,0,1),missionFlag=FLAG,vesselType="Base")
@@ -615,7 +627,7 @@ def make_crafts():
 def make_manifest():
     import json
     (MOD/"H3LaunchVehicle.version").write_text(json.dumps({
-        "NAME":"H3 Launch Vehicle","VERSION":{"MAJOR":0,"MINOR":2,"PATCH":0,"BUILD":0},
+        "NAME":"H3 Launch Vehicle","VERSION":{"MAJOR":0,"MINOR":2,"PATCH":1,"BUILD":0},
         "KSP_VERSION":{"MAJOR":1,"MINOR":12,"PATCH":5},
     },indent=2)+"\n",encoding="utf-8")
     from PIL import Image,ImageDraw
