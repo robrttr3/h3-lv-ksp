@@ -1,0 +1,335 @@
+ship = H3 Yoshinobu Full Ground Set
+version = 1.12.5
+description = H3 modular ground equipment
+type = VAB
+size = 15.1,38,15.1
+steamPublishedFileId = 0
+persistentId = 2315000908
+rot = 0,0,0,1
+missionFlag = H3LaunchVehicle/Flags/Japan
+vesselType = Base
+PART
+{
+	part = H3ml5_4287599999
+	partName = Part
+	persistentId = 2214000001
+	pos = 0,0,0
+	attPos = 0,0,0
+	attPos0 = 0,0,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3mast_4287599998
+	link = H3lightning_4287599995
+	link = H3lightning_4287599994
+	link = H3serviceYard_4287599993
+	link = H3trench_4287599992
+	attN = service,H3mast_4287599998_4.65|-0.35|0_0|1|0_4.65|-0.35|0_0|1|0
+	attN = light1,H3lightning_4287599995_-5.8|-0.35|-6.45_0|1|0_-5.8|-0.35|-6.45_0|1|0
+	attN = light2,H3lightning_4287599994_-5.8|-0.35|6.45_0|1|0_-5.8|-0.35|6.45_0|1|0
+	attN = yard,H3serviceYard_4287599993_-5.12|-0.35|0_0|1|0_-5.12|-0.35|0_0|1|0
+	attN = duct,H3trench_4287599992_0|-1.1|0_0|-1|0_0|-1.1|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3mast_4287599998
+	partName = Part
+	persistentId = 2214000002
+	pos = 4.65,-0.35,0
+	attPos = 0,0,0
+	attPos0 = 4.65,-0.35,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3hoseUpper_4287599997
+	link = H3hoseLower_4287599996
+	attN = bottom,H3ml5_4287599999_0|0|0_0|-1|0_0|0|0_0|-1|0
+	attN = upper,H3hoseUpper_4287599997_-1.02|27.45|0_0|1|0_-1.02|27.45|0_0|1|0
+	attN = lower,H3hoseLower_4287599996_-1.02|23.35|0_0|1|0_-1.02|23.35|0_0|1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3hoseUpper_4287599997
+	partName = Part
+	persistentId = 2214000003
+	pos = 3.63,27.1,0
+	attPos = 0,0,0
+	attPos0 = 3.63,27.1,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,H3mast_4287599998_0|0|0_0|-1|0_0|0|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3hoseLower_4287599996
+	partName = Part
+	persistentId = 2214000004
+	pos = 3.63,23,0
+	attPos = 0,0,0
+	attPos0 = 3.63,23,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,H3mast_4287599998_0|0|0_0|-1|0_0|0|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3lightning_4287599995
+	partName = Part
+	persistentId = 2214000005
+	pos = -5.8,-0.35,-6.45
+	attPos = 0,0,0
+	attPos0 = -5.8,-0.35,-6.45
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,H3ml5_4287599999_0|0|0_0|-1|0_0|0|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3lightning_4287599994
+	partName = Part
+	persistentId = 2214000006
+	pos = -5.8,-0.35,6.45
+	attPos = 0,0,0
+	attPos0 = -5.8,-0.35,6.45
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,H3ml5_4287599999_0|0|0_0|-1|0_0|0|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3serviceYard_4287599993
+	partName = Part
+	persistentId = 2214000007
+	pos = -5.12,-0.35,0
+	attPos = 0,0,0
+	attPos0 = -5.12,-0.35,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,H3ml5_4287599999_0|0|0_0|-1|0_0|0|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3trench_4287599992
+	partName = Part
+	persistentId = 2214000008
+	pos = 0,-1.1,0
+	attPos = 0,0,0
+	attPos0 = 0,-1.1,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = top,H3ml5_4287599999_0|0|0_0|1|0_0|0|0_0|1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}

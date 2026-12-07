@@ -1,0 +1,48 @@
+ship = H3 ML5 Minimal
+version = 1.12.5
+description = H3 modular ground equipment
+type = VAB
+size = 15.1,38,15.1
+steamPublishedFileId = 0
+persistentId = 2315000901
+rot = 0,0,0,1
+missionFlag = H3LaunchVehicle/Flags/Japan
+vesselType = Base
+PART
+{
+	part = H3ml5_4287599999
+	partName = Part
+	persistentId = 2214000001
+	pos = 0,0,0
+	attPos = 0,0,0
+	attPos0 = 0,0,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}

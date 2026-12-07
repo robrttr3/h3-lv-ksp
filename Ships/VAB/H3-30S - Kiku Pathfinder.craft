@@ -1,0 +1,771 @@
+ship = H3-30S - Kiku Pathfinder
+version = 1.12.5
+description = H3 modular launcher with Kiku Pathfinder.
+type = VAB
+size = 3.19,34.36,3.19
+steamPublishedFileId = 0
+persistentId = 2315000383
+rot = 0,0,0,1
+missionFlag = H3LaunchVehicle/Flags/Japan
+vesselType = Probe
+PART
+{
+	part = H3avionicsRcs_4287599999
+	partName = Part
+	persistentId = 2214000001
+	pos = 0,17,0
+	attPos = 0,0,0
+	attPos0 = 0,17,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3upperOpen_4287599998
+	link = H3fairings_4287599987
+	attN = bottom,H3upperOpen_4287599998_0|-0.2|0_0|-1|0_0|-0.2|0_0|-1|0
+	attN = top,H3fairings_4287599987_0|0.2|0_0|1|0_0|0.2|0_0|1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3upperOpen_4287599998
+	partName = Part
+	persistentId = 2214000002
+	pos = 0,15.46,0
+	attPos = 0,0,0
+	attPos0 = 0,15.46,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3propulsion_4287599997
+	attN = top,H3avionicsRcs_4287599999_0|1.34|0_0|1|0_0|1.34|0_0|1|0
+	attN = bottom,H3propulsion_4287599997_0|-1.34|0_0|-1|0_0|-1.34|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+	RESOURCE
+	{
+		name = LiquidFuel
+		amount = 540
+		maxAmount = 540
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+	RESOURCE
+	{
+		name = Oxidizer
+		amount = 660
+		maxAmount = 660
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+}
+PART
+{
+	part = H3propulsion_4287599997
+	partName = Part
+	persistentId = 2214000003
+	pos = 0,13.76,0
+	attPos = 0,0,0
+	attPos0 = 0,13.76,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3le5b3_4287599996
+	attN = top,H3upperOpen_4287599998_0|0.36|0_0|1|0_0|0.36|0_0|1|0
+	attN = bottom,H3le5b3_4287599996_0|-0.36|0_0|-1|0_0|-0.36|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+	RESOURCE
+	{
+		name = MonoPropellant
+		amount = 12.5
+		maxAmount = 12.5
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+}
+PART
+{
+	part = H3le5b3_4287599996
+	partName = Part
+	persistentId = 2214000004
+	pos = 0,13.4,0
+	attPos = 0,0,0
+	attPos0 = 0,13.4,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 2
+	resPri = 0
+	dstg = 2
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3interstageTall_4287599995
+	attN = top,H3propulsion_4287599997_0|0|0_0|1|0_0|0|0_0|1|0
+	attN = bottom,H3interstageTall_4287599995_0|-2.15|0_0|-1|0_0|-2.15|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3interstageTall_4287599995
+	partName = Part
+	persistentId = 2214000005
+	pos = 0,11.94,0
+	attPos = 0,0,0
+	attPos0 = 0,11.94,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 3
+	resPri = 0
+	dstg = 3
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3core_4287599994
+	attN = top,H3le5b3_4287599996_0|-0.69|0_0|1|0_0|-0.69|0_0|1|0
+	attN = bottom,H3core_4287599994_0|-1.46|0_0|-1|0_0|-1.46|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3core_4287599994
+	partName = Part
+	persistentId = 2214000006
+	pos = 0,1.355,0
+	attPos = 0,0,0
+	attPos0 = 0,1.355,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3mount3_4287599993
+	link = launchClamp1_4287599989
+	link = launchClamp1_4287599988
+	attN = top,H3interstageTall_4287599995_0|9.125|0_0|1|0_0|9.125|0_0|1|0
+	attN = bottom,H3mount3_4287599993_0|-9.125|0_0|-1|0_0|-9.125|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+	RESOURCE
+	{
+		name = LiquidFuel
+		amount = 2340
+		maxAmount = 2340
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+	RESOURCE
+	{
+		name = Oxidizer
+		amount = 2860
+		maxAmount = 2860
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+}
+PART
+{
+	part = H3mount3_4287599993
+	partName = Part
+	persistentId = 2214000007
+	pos = 0,-8.42,0
+	attPos = 0,0,0
+	attPos0 = 0,-8.42,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3le9_4287599992
+	link = H3le9_4287599991
+	link = H3le9_4287599990
+	attN = top,H3core_4287599994_0|0.65|0_0|1|0_0|0.65|0_0|1|0
+	attN = engine1,H3le9_4287599992_0|-0.65|0.832_0|-1|0_0|-0.65|0.832_0|-1|0
+	attN = engine2,H3le9_4287599991_-0.72053|-0.65|-0.416_0|-1|0_-0.72053|-0.65|-0.416_0|-1|0
+	attN = engine3,H3le9_4287599990_0.72053|-0.65|-0.416_0|-1|0_0.72053|-0.65|-0.416_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3le9_4287599992
+	partName = Part
+	persistentId = 2214000008
+	pos = 0,-9.07,0.832
+	attPos = 0,0,0
+	attPos0 = 0,-9.07,0.832
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 5
+	resPri = 0
+	dstg = 5
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	sym = H3le9_4287599991
+	sym = H3le9_4287599990
+	attN = top,H3mount3_4287599993_0|0|0_0|1|0_0|0|0_0|1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3le9_4287599991
+	partName = Part
+	persistentId = 2214000009
+	pos = -0.72053,-9.07,-0.416
+	attPos = 0,0,0
+	attPos0 = -0.72053,-9.07,-0.416
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 5
+	resPri = 0
+	dstg = 5
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	sym = H3le9_4287599992
+	sym = H3le9_4287599990
+	attN = top,H3mount3_4287599993_0|0|0_0|1|0_0|0|0_0|1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3le9_4287599990
+	partName = Part
+	persistentId = 2214000010
+	pos = 0.72053,-9.07,-0.416
+	attPos = 0,0,0
+	attPos0 = 0.72053,-9.07,-0.416
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 5
+	resPri = 0
+	dstg = 5
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	sym = H3le9_4287599992
+	sym = H3le9_4287599991
+	attN = top,H3mount3_4287599993_0|0|0_0|1|0_0|0|0_0|1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = launchClamp1_4287599989
+	partName = Part
+	persistentId = 2214000011
+	pos = -2.3694194,-7.624437,0
+	attPos = 0,0,0
+	attPos0 = -2.3694194,-7.624437,0
+	rot = 0,0.70710678,0,0.70710678
+	attRot = 0,0,0,1
+	attRot0 = 0,0.70710678,0,0.70710678
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 4
+	resPri = 0
+	dstg = 4
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 1
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	sym = launchClamp1_4287599988
+	srfN = srfAttach,H3core_4287599994,collision,0|1.354437|0.8069194,0|0|-1,0|1.354437|0.8069194
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+	MODULE
+	{
+		name = LaunchClamp
+		isEnabled = True
+		height = 3.1
+		scaleFactor = 1.22
+		towerRot = 0,-0.70710678,0,0.70710678
+		stagingEnabled = True
+	}
+}
+PART
+{
+	part = launchClamp1_4287599988
+	partName = Part
+	persistentId = 2214000012
+	pos = 2.3694194,-7.624437,0
+	attPos = 0,0,0
+	attPos0 = 2.3694194,-7.624437,0
+	rot = 0,-0.70710678,0,0.70710678
+	attRot = 0,0,0,1
+	attRot0 = 0,-0.70710678,0,0.70710678
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 4
+	resPri = 0
+	dstg = 4
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 1
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	sym = launchClamp1_4287599989
+	srfN = srfAttach,H3core_4287599994,collision,0|1.354437|0.8069194,0|0|-1,0|1.354437|0.8069194
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+	MODULE
+	{
+		name = LaunchClamp
+		isEnabled = True
+		height = 3.1
+		scaleFactor = 1.22
+		towerRot = 0,0.70710678,0,0.70710678
+		stagingEnabled = True
+	}
+}
+PART
+{
+	part = H3fairings_4287599987
+	partName = Part
+	persistentId = 2214000013
+	pos = 0,17.34,0
+	attPos = 0,0,0
+	attPos0 = 0,17.34,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 1
+	resPri = 0
+	dstg = 1
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3adapter125_4287599986
+	attN = bottom,H3avionicsRcs_4287599999_0|-0.14|0_0|-1|0_0|-0.14|0_0|-1|0
+	attN = top,H3adapter125_4287599986_0|0.14|0_0|1|0_0|0.14|0_0|1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+	MODULE
+	{
+		name = ModuleSimpleAdjustableFairing
+		deployed = False
+		numSegments = 0
+		transparentEditor = False
+		openFairing = False
+		autoDeploy = False
+		stagingEnabled = True
+		ACTIONS
+		{
+			DeployAction
+			{
+				actionGroup = Custom01
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+	}
+	MODULE
+	{
+		name = ModuleCargoBay
+		stagingEnabled = True
+	}
+	MODULE
+	{
+		name = ModulePartVariants
+		selectedVariant = eval
+		stagingEnabled = True
+	}
+}
+PART
+{
+	part = H3adapter125_4287599986
+	partName = Part
+	persistentId = 2214000014
+	pos = 0,17.77,0
+	attPos = 0,0,0
+	attPos0 = 0,17.77,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3payloadsep_4287599985
+	attN = bottom,H3fairings_4287599987_0|-0.29|0_0|-1|0_0|-0.29|0_0|-1|0
+	attN = top,H3payloadsep_4287599985_0|0.29|0_0|1|0_0|0.29|0_0|1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3payloadsep_4287599985
+	partName = Part
+	persistentId = 2214000015
+	pos = 0,18.145,0
+	attPos = 0,0,0
+	attPos0 = 0,18.145,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = H3Sat35_4287599984
+	attN = bottom,H3adapter125_4287599986_0|-0.085|0_0|-1|0_0|-0.085|0_0|-1|0
+	attN = top,H3Sat35_4287599984_0|0.085|0_0|1|0_0|0.085|0_0|1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
+PART
+{
+	part = H3Sat35_4287599984
+	partName = Part
+	persistentId = 2214000016
+	pos = 0,19.18,0
+	attPos = 0,0,0
+	attPos0 = 0,19.18,0
+	rot = 0,-0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,-0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,H3payloadsep_4287599985_0|-0.95|0_0|-1|0_0|-0.95|0_0|-1|0
+	EVENTS
+	{
+	
+	}
+	ACTIONS
+	{
+	
+	}
+	PARTDATA
+	{
+	
+	}
+}
