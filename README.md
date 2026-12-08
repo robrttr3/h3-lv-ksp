@@ -6,9 +6,9 @@ Build an H3 around your payload, prepare it on Tanegashima’s ML5 launch platfo
 
 [Installation](#installation) · [Vehicle lineup](#the-vehicle) · [ML5 launch operations](#launch-from-ml5)
 
-![H3-30S on the ML5 launch platform flanked by red-and-white lightning towers](Documentation/Screenshots/H3%20Yoshinobu%20ML5%20-%20model%20preview.png)
+![H3-24W on ML5 with connected orange umbilicals and red-and-white lightning towers](Documentation/Screenshots/H3-24W-ML5-pad.png)
 
-*ML5 assembly rendered from the included models.*
+*H3-24W and Wide Duna Surveyor on ML5 in KSP.*
 
 ## The vehicle
 
@@ -35,6 +35,10 @@ The Yoshinobu pad set includes the **ML5 Movable Launcher**, a stationary servic
 
 On a custom build, attach ML5 to the center ground node on the thrust skirt. Use the **Two boosters** layout for the 22-series and **Zero or four boosters** for the 30- and 24-series. After core separation, press **R** to enable the upper-stage attitude jets. [Upper-stage and ML5 guide](Documentation/Upper%20Stage%20and%20ML5.md)
 
+![LE-5B-3 beneath the exposed upper-stage tank dome and thrust frame](Documentation/Screenshots/H3-24W-upper-stage.png)
+
+*The thrust frame and LE-5B-3 exposed after core separation.* [ML5 liftoff](Documentation/Screenshots/H3-24W-ML5-liftoff.png)
+
 ## Installation
 
 **Game version** — Kerbal Space Program 1.12.5. No DLC is required.
@@ -47,7 +51,7 @@ Existing craft can continue to use the original upper-stage parts. For the new p
 
 ## Documentation and development status
 
-ML5 and the revised upper stage are in development. The craft and assets have passed file-level checks. Live fueling, tower clearance, and upper-stage attitude control still need flight verification on these builds. Earlier 30S and 22S flight results are documented by version. [Flight test report](Documentation/Flight%20Tests.md)
+In the 0.2.1 H3-24W test, ML5 fueled and powered the vehicle, retracted its umbilicals, and released the four-booster vehicle, which cleared the tower. The upper stage separated and ignited. The flight fell short of orbit after losing speed during the automated ascent. Fairing jettison and upper-stage coast control on this build still need flight verification. [Flight test report](Documentation/Flight%20Tests.md)
 
 - [Flight guide](Documentation/Flight%20Guide.md)
 - [Change history](CHANGELOG.md)

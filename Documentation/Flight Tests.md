@@ -4,6 +4,24 @@ The vehicle performance table records the 0.1.4 flights. The plume comparison be
 
 The baseline flights ran on 5–6 December 2026 in an isolated copy of Kerbal Space Program 1.12.5.3190 for Windows, using Simple Adjustable Fairings 1.12.0, Waterfall 0.11.0 and ModuleManager 4.2.3. The test driver uses the game's standard flight controls, SAS and staging.
 
+## H3-24W and ML5 integration flight
+
+One 0.2.1 flight on 8 December 2026 used the player's modded KSP 1.12.5 installation and the **FoxLukewarm - Experimental Features** TUFX profile. The premade **H3-24W - Wide Duna Surveyor - ML5** craft flew in a dedicated sandbox. The QA copy started with empty liquid tanks and a nearly depleted avionics battery. It carried the stock craft's four SRB-3s, wide fairing, 4.5 t payload and all eight ML5 parts. Flight used normal staging and controls.
+
+| Check | Observed outcome |
+|---|---|
+| Ground power | Charged the avionics battery from 2.2 to 105.6 EC with fueling disabled, and later to its 240 EC capacity. |
+| Fueling | Filled both stages with ground power initially disabled. Both tanks stopped filling on command, then resumed and reached capacity. The core took 2,340 LiquidFuel and 2,860 Oxidizer. The upper stage took 540 LiquidFuel and 660 Oxidizer. |
+| Umbilicals and hold-downs | Both umbilicals stowed and disabled the fuel and power controls. Both LE-9s produced a combined 468.2 kN while the platform still held the vehicle. |
+| Four-booster liftoff | ML5 released when the SRB-3s ignited. Liftoff thrust reached 1,299 kN with 0.04° of tilt. All eight ground parts stayed together on the pad, and the vehicle cleared the tower. |
+| Booster separation and ascent | The automated ascent lost speed and exceeded 120° angle of attack before SRB separation at T+74.2 s. KSP logged one booster explosion immediately after separation. Its immediate cause was unconfirmed. |
+| Upper-stage structure and ignition | The core and interstage cleared at T+167.0 s. The thrust frame stayed on the upper stage, with the LE-5B-3 still attached to it. The engine developed 27.4 kN at 14.4 km with its Waterfall plume visible. |
+| Flight outcome | The upper stage peaked at about 15.1 km and hit the ocean at T+252.5 s. Fairing jettison, coast attitude control and the brighter gas-jet effect, vacuum restart, orbital insertion, and payload deployment remain unverified in this run. |
+
+The test installation included the local gas-jet visibility adjustment. Only the documentation and captures from this flight are included in this repository update.
+
+[Connected on ML5](Screenshots/H3-24W-ML5-pad.png) · [Liftoff](Screenshots/H3-24W-ML5-liftoff.png) · [Exposed thrust frame and LE-5B-3](Screenshots/H3-24W-upper-stage.png)
+
 ## Waterfall comparison
 
 The original sandbox and the main installation both loaded Waterfall 0.11.0. The main installation also loaded Stock Waterfall Effects. Its resolved LE-9 config uses the Vector's `stock-hydrolox-lower-2` and `stock-hydrolox-core-2` templates. The original sandbox used the stock particle fallback on the LE-9 and Waterfall on the LE-5B-3.
@@ -53,7 +71,7 @@ The original dark circle was visible during a 39 kN burn at 35.6 km. Turning off
 - KSP loaded the nine custom audio assets. The LE-5B-3 has 112 kN configured vacuum thrust. The new running loop emphasizes broadband low-frequency exhaust and uses a nearly fixed playback pitch.
 - An early run exposed missing decoupler effect groups, a Waterfall random controller binding and stock variant drag-cube messages. The configuration was corrected. The stock maneuver-tool UI also produced startup exceptions when invoked directly by the automated sandbox launcher. The driver disables that UI for its test flights.
 - The initial 0.1.4 test driver started the 30S circularization too early and attempted a 22S fairing command too soon after upper-stage ignition for KSP to accept it. The follow-up flights verified the revised coast timing and staging interval.
-- The player supplied a capture of Duna Surveyor and its upper stage in a 68.5 × 81.0 km Duna orbit, with the stage display showing 68 m/s remaining before payload release. This is a player flight. The Wide Duna Surveyor flight remains unverified.
+- The player supplied a capture of Duna Surveyor and its upper stage in a 68.5 × 81.0 km Duna orbit, with the stage display showing 68 m/s remaining before payload release. This is a player flight. Orbital and interplanetary performance for Wide Duna Surveyor remains unverified.
 
 The images in `Documentation/Screenshots` include KSP captures from the tests and a Blender render of the individual payload meshes.
 
