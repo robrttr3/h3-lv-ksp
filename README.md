@@ -6,9 +6,9 @@ Build an H3 around your payload, prepare it on Tanegashima’s ML5 launch platfo
 
 [Installation](#installation) · [Vehicle lineup](#the-vehicle) · [ML5 launch operations](#launch-from-ml5)
 
-![H3-24W on ML5 with connected orange umbilicals and red-and-white lightning towers](Documentation/Screenshots/H3-24W-ML5-pad.png)
+![H3 lifting off from ML5 between two lightning towers as exhaust rolls across the launchpad](Documentation/Screenshots/H3-ML5-liftoff-player.png)
 
-*H3-24W and Wide Duna Surveyor on ML5 in KSP.*
+*H3 lifting off from ML5 in modded KSP.*
 
 ## The vehicle
 
@@ -25,6 +25,11 @@ Build an H3 around your payload, prepare it on Tanegashima’s ML5 launch platfo
 | H3-24L | 2 | 4 | Long | Daichi Observatory, 11 t · Duna Surveyor, 4.5 t |
 | H3-24W | 2 | 4 | Wide | Wide Cargo Demonstrator, 11 t · Wide Duna Surveyor, 4.5 t |
 
+<p align="center">
+  <img src="Documentation/Screenshots/H3-LE9-ascent-player.png" width="50%" alt="Two LE-9 engines firing as H3 climbs above Kerbin">
+  <img src="Documentation/Screenshots/H3-fairing-separation-player.png" width="37%" alt="Two fairing shells separating to reveal the H3 payload above Kerbin">
+</p>
+
 ## Launch from ML5
 
 The Yoshinobu pad set includes the **ML5 Movable Launcher**, a stationary service mast, two animated orange umbilicals, a pair of lightning towers, a service yard, and flame-trench walls. Every `- ML5` craft comes with the full set attached. Four reusable subassemblies let you bring the full complex, a smaller launch setup, or a standalone lightning tower to your own builds.
@@ -34,10 +39,6 @@ The Yoshinobu pad set includes the **ML5 Movable Launcher**, a stationary servic
 3. Stage the LE-9s while the hold-downs are engaged. Stage again to release the launcher and, on equipped variants, ignite the SRB-3s. The ground hardware stays with the platform.
 
 On a custom build, attach ML5 to the center ground node on the thrust skirt. Use the **Two boosters** layout for the 22-series and **Zero or four boosters** for the 30- and 24-series. After core separation, press **R** to enable the upper-stage attitude jets. [Upper-stage and ML5 guide](Documentation/Upper%20Stage%20and%20ML5.md)
-
-![LE-5B-3 beneath the exposed upper-stage tank dome and thrust frame](Documentation/Screenshots/H3-24W-upper-stage.png)
-
-*The thrust frame and LE-5B-3 exposed after core separation.* [ML5 liftoff](Documentation/Screenshots/H3-24W-ML5-liftoff.png)
 
 ## Installation
 
