@@ -8,7 +8,7 @@ Build an H3 around your payload, prepare it on Tanegashima’s ML5 launch platfo
 
 ![H3 lifting off from ML5 between two lightning towers as exhaust rolls across the launchpad](Documentation/Screenshots/H3-ML5-liftoff-player.png)
 
-*H3 lifting off from ML5 in modded KSP.*
+*H3-24W lifting off from ML5 in modded KSP.*
 
 ## The vehicle
 
